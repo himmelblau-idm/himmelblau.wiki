@@ -10,6 +10,10 @@ The _Reports Reader_ is the least permissive on this list, so we'll choose this 
 
 One approach will be to create a single group that all our Group Policy users can inherit this role from. When creating this new group, ensure that the _Azure AD roles can be assigned to the group_ option is set to _Yes_.
 
+![](https://raw.githubusercontent.com/wiki/openSUSE/himmelblau/create_group.png)
+
 Once the group is created, add the _Reports Reader_ role using the _Assigned roles_ tab for the group.
+
+![](https://raw.githubusercontent.com/wiki/openSUSE/himmelblau/assign_roles.png)
 
 Finally, add your Linux users as members of this new group.
