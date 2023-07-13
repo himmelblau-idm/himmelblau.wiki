@@ -16,4 +16,8 @@ Once the group is created, add the _Reports Reader_ role using the _Assigned rol
 
 ![](https://raw.githubusercontent.com/wiki/openSUSE/himmelblau/assign_roles.png)
 
+Next, you'll need to add the _DeviceManagementConfiguration.Read.All_ delegated permission to your App API permissions.
+
+![](https://raw.githubusercontent.com/wiki/openSUSE/himmelblau/gp_perm.png)
+
 Finally, add your Linux users as members of this new group.
