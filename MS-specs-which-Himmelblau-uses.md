@@ -10,7 +10,5 @@ This page is intended as a place to gather all the MS specification documents th
   * This protocol appears to be used by the DRS service in Azure to enroll the client device. Section 2.3.3 Alt-Security-Identities matches the device object which is created within the directory. The client does not use this protocol, but is useful as a reference.
 * [[MS-DVRD]](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-dvrd): Device Registration Discovery Protocol
   * Accurate, but missing many services, see [[MS-DRS] Section 3.1](https://github.com/himmelblau-idm/aad-join-spec/blob/main/aad-join-spec.md#31-device-registration-discovery-service).
-* [[MS-KKDCP]](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-kkdcp): Kerberos Key Distribution Center (KDC) Proxy Protocol
-  * This is used by MSAL to retrieve cloud and on-prem Kerberos TGTs (currently WIP).
 * [[MS-KPP]](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-kpp): Key Provisioning Protocol
   * This is used by MSAL to provision a Windows Hello for Business key. The process for requesting a PRT using that key does not appear to be document (although MSAL copies Windows behavior here to request the PRT).
