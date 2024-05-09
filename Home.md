@@ -135,6 +135,19 @@ A Windows Hello PIN offers a secure and convenient authentication method by leve
 
 If you're coming from using Active Directory, you're familiar with a device join. In Azure Entra ID, enrollment (device join) is performed by individual users who can enroll a [maximum of 50 devices each (by default)](https://learn.microsoft.com/en-us/mem/intune/enrollment/device-limit-intune-azure#microsoft-entra-device-limit). Instead of being performed as an administrative action, enrollment happens at authentication time, and the first user to authenticate to a device becomes the owner of the device in Entra ID. Subsequent users who are authorized may authenticate to the device, but will not _own_ the device. In a workplace setting, administrators would be responsible for configuring the himmelblau.conf file, as well as pam and nss, but enrollment would be performed by the user when they receive the device.
 
+```
+opensuse-himmelblau login: tux@contoso.onmicrosoft.com
+Password: 
+Please type in the code displayed on your authenticator app from your device:
+Code: 
+Set up a PIN
+ A Hello PIN is a fast, secure way to signin to your device, apps, and services.
+New PIN: 
+Confirm PIN: 
+Have a lot of fun...
+tux@contoso.onmicrosoft.com@opensuse-himmelblau:~>
+```
+
 To enroll your device in Entra ID:
 
 1. Login:
