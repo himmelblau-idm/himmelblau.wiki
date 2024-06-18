@@ -1,6 +1,6 @@
 Welcome to the Himmelblau wiki!
 
-# Supported Linux Distribution
+# Supported Linux Distributions
 
 The following distributions are currently supported:
 
