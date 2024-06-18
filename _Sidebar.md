@@ -1,1 +1,1 @@
-### [Libhimmelblau Design Document](https://gitlab.com/samba-team/libhimmelblau/-/blob/main/README.md)
+### [Libhimmelblau Design Document](https://gitlab.com/samba-team/libhimmelblau/-/blob/main/DESIGN.md)
