@@ -1,1 +1,1 @@
-### [MSAL Design Document](https://github.com/himmelblau-idm/microsoft-authentication-library-for-rust/blob/main/DESIGN.md)
+### [Libhimmelblau Design Document](https://gitlab.com/samba-team/libhimmelblau/-/blob/main/README.md)
