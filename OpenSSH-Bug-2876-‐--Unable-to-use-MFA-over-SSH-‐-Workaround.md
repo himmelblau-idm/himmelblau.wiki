@@ -36,7 +36,7 @@ The fix for this issue has been proposed in [Pull Request 452 on GitHub](https:/
 
 **openSUSE** and **Ubuntu** have both applied the patch in their respective distributions. Users running OpenSSH on these systems should be free of this bug on recent versions of the distributions.
 
-## Working Around Bug 2876 in Himmelblau
+## Working Around Bug 2876 in Himmelblau (introduced in Himmelblau 0.6.0)
 
 This bug can cause significant disruption to SSH-based logins. If you're using a system affected by Bug 2876 and the patch has not been applied upstream, you can work around the issue by configuring the `pam_himmelblau.so` module with the `mfa_poll_prompt` option. This forces the prompt to be shown to the user at the appropriate time.
 
