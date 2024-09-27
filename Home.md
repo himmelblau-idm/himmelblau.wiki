@@ -52,6 +52,8 @@ domains = contoso.onmicrosoft.com
 pam_allow_groups = tux@contoso.onmicrosoft.com,admin@contoso.onmicrosoft.com
 ```
 
+#### **Note:** `pam_allow_groups` is no longer a required parameter as of Himmelblau 0.6.0. Leaving `pam_allow_groups` unset now _permits all users to authenticate_.
+
 ## Run the daemon
 
 Enable and start the `himmelblaud` and `himmelblaud-tasks` daemons. The `himmelblaud` daemon communicates with Entra ID and facilitates device, Hello PIN enrollment, and authentication. The `himmelblaud-tasks` daemon is responsible for authenticated tasks, such as creating the users home directory.
