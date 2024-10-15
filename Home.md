@@ -54,6 +54,8 @@ pam_allow_groups = tux@contoso.onmicrosoft.com,admin@contoso.onmicrosoft.com
 
 #### **Note:** `pam_allow_groups` is no longer a required parameter as of Himmelblau 0.6.0. Leaving `pam_allow_groups` unset now _permits all users to authenticate_.
 
+#### **Note:** On Ubuntu, you should additionally set `use_etc_skel` to `true` and configure `home_attr` and `home_alias` to match (I recommend using the `CN` attribute). These parameters are necessary, otherwise Ubuntu's snaps will fail to execute.
+
 ## Run the daemon
 
 Enable and start the `himmelblaud` and `himmelblaud-tasks` daemons. The `himmelblaud` daemon communicates with Entra ID and facilitates device, Hello PIN enrollment, and authentication. The `himmelblaud-tasks` daemon is responsible for authenticated tasks, such as creating the users home directory.
