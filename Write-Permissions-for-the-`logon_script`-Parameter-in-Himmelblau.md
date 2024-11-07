@@ -1,5 +1,5 @@
 ### Overview
-In Himmelblau, the `logon_script` parameter in `himmelblau.conf` specifies a script that is executed by the `himmelblaud-tasks` service as `root`. To ensure the script has the appropriate write access, it may be necessary to modify the `himmelblaud-tasks.service` file to include specific directories in the `ReadWritePaths` directive.
+In Himmelblau, the `logon_script` parameter in `himmelblau.conf` specifies a script that is executed by the `himmelblaud-tasks` service at logon time. To ensure the script has the appropriate write access, it may be necessary to modify the `himmelblaud-tasks.service` file to include specific directories in the `ReadWritePaths` directive.
 
 ### Steps to Modify the Service File for `logon_script`
 
