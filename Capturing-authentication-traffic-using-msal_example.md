@@ -3,34 +3,45 @@
 1. **Obtain the `msal_example` test binary**:
    You can either message on the [Himmelblau Matrix Channel](https://matrix.to/#/#himmelblau:matrix.org) and request a test build, or build the sources yourself from the [project repo](https://github.com/himmelblau-idm/msal_example). Make sure you build with the [latest version of libhimmelblau](https://crates.io/crates/libhimmelblau).
 
-2. **Install `mitmproxy`**:
-   Install `mitmproxy` using `apt`:
+2. **Download `mitmproxy`**:
+   Download `mitmproxy` from [their website](https://mitmproxy.org/), and extract the binaries.
    ```bash
-   sudo apt install mitmproxy
+   tar -xf mitmproxy-11.0.0-linux-x86_64.tar.gz
    ```
 
 3. **Start `mitmweb`**:
    Run the following command to start `mitmweb`:
    ```bash
-   mitmweb
+   ./mitmweb
    ```
    This starts `mitmweb` and opens a web interface for monitoring HTTP and HTTPS traffic.
 
-4. **Access the Web Interface**:
+4. **Install the mitmproxy CA Certificate**: On Ubuntu,
+   ```bash
+   sudo cp $HOME/.mitmproxy/mitmproxy-ca-cert.pem /usr/local/share/ca-certificates/mitmproxy.crt
+   sudo update-ca-certificates
+   ```
+   Or on Fedora,
+   ```bash
+   sudo cp $HOME/.mitmproxy/mitmproxy-ca-cert.pem /etc/pki/ca-trust/source/anchors/
+   sudo update-ca-trust
+   ```
+
+5. **Access the Web Interface**:
    Open your web browser and go to:
    ```
    http://127.0.0.1:8081/
    ```
    You should see the `mitmweb` dashboard for viewing captured traffic.
 
-5. **Run Your Command**:
+6. **Run Your Command**:
    In a separate terminal, run your program with `HTTPS_PROXY` set to `mitmproxy`'s proxy port (default is `8080`):
    ```bash
    HTTPS_PROXY=https://127.0.0.1:8080 ./msal_example
    ```
    This routes your program's HTTPS traffic through `mitmproxy`.
 
-6. **Capture and Save the HAR File**:
+7. **Capture and Save the HAR File**:
    - Go to the `mitmweb` dashboard in your web browser.
    - Click on the "File" drop down menu, then "Save".
    - Your browser will download a file called 'flows'
