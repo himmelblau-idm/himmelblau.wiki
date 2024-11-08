@@ -1,3 +1,5 @@
+Capturing OAuth2 traffic when authenticating to Azure Entra ID is essential for debugging and resolving issues in the `libhimmelblau` library. By inspecting the detailed HTTP requests and responses exchanged during the authentication process, developers can identify discrepancies, such as malformed requests, unexpected status codes, or incorrect parameters. This comprehensive view helps pinpoint where errors occur, enabling targeted fixes and enhancements to improve the reliability and functionality of Himmelblau, ultimately leading to smoother integrations and user experiences.
+
 ### Step-by-Step Instructions
 
 1. **Obtain the `msal_example` test binary**:
