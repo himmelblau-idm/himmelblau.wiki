@@ -2,59 +2,83 @@ Welcome to the Himmelblau wiki!
 
 # Supported Linux Distributions
 
-The following distributions are currently supported:
+The following distributions are currently packaged by the Himmelblau project:
 
 | Distribution | Version |
 | --- | --- |
-| openSUSE | openSUSE Tumbleweed |
+| openSUSE | Tumbleweed |
+| openSUSE | Leap 15.6 |
+| Rocky Linux | 9 |
+| Rocky Linux | 8 |
+| Fedora | Rawhide |
+| Fedora | 41 |
+| Ubuntu | 22.04 |
+| Ubuntu | 24.04 |
+| Debian | 12 |
 
-The following distributions have experimental packages available, but are not currently supported:
+The following distributions have packages upstream:
 
 | Distribution | Version |
 | --- | --- |
-| openSUSE | [openSUSE Leap 15.4+](https://software.opensuse.org/package/himmelblau) |
-| SUSE Linux Enterprise | [15 SP4+](https://software.opensuse.org/package/himmelblau) |
+| openSUSE | openSUSE Leap 15.7 |
+| openSUSE | openSUSE Leap 16.0 |
+| SUSE Linux Enterprise | 15 SP7 |
+| SUSE Linux Enterprise | 16 |
 
 # Installing Himmelblau
 
 Himmelblau provides the necessary tools and utilities to enable authentication with Azure Entra ID.
 
-On openSUSE Tumbleweed, refresh the repos and install himmelblau:
+Download the packages for your distribution, and install them using your flavor of package manager:
 
-```shell
-sudo zypper ref && sudo zypper in himmelblau nss-himmelblau pam-himmelblau
+---
+
+### Fedora and Rocky Linux:
+```bash
+sudo dnf install ./himmelblau-0.8.0-1.x86_64-fedora41.rpm \
+                 ./himmelblau-sshd-config-0.8.0-1.x86_64-fedora41.rpm \
+                 ./himmelblau-sso-0.8.0-1.x86_64-fedora41.rpm \
+                 ./nss-himmelblau-0.8.0-1.x86_64-fedora41.rpm \
+                 ./pam-himmelblau-0.8.0-1.x86_64-fedora41.rpm
 ```
 
-On openSUSE Leap and SUSE Linux Enterprise, add the experimental repo and install himmelblau:
+---
 
-```shell
-# For Leap 15.6 or SUSE Linux Enterprise 15 SP6:
-sudo zypper ar https://download.opensuse.org/repositories/network:/idm/15.6/network:idm.repo
-# For Leap 15.5 or SUSE Linux Enterprise 15 SP5:
-sudo zypper ar https://download.opensuse.org/repositories/network:/idm/15.5/network:idm.repo
-# For Leap 15.4 or SUSE Linux Enterprise 15 SP4:
-sudo zypper ar https://download.opensuse.org/repositories/network:/idm/15.4/network:idm.repo
+### openSUSE/SUSE Linux Enterprise:
+```bash
+sudo zypper install ./himmelblau-0.8.0-1.x86_64-sle15sp6.rpm \
+                    ./himmelblau-sshd-config-0.8.0-1.x86_64-sle15sp6.rpm \
+                    ./himmelblau-sso-0.8.0-1.x86_64-sle15sp6.rpm \
+                    ./nss-himmelblau-0.8.0-1.x86_64-sle15sp6.rpm \
+                    ./pam-himmelblau-0.8.0-1.x86_64-sle15sp6.rpm
 ```
 
-Then refresh the repos and install himmelblau:
+---
 
-```shell
-sudo zypper ref && sudo zypper in himmelblau nss-himmelblau pam-himmelblau
+### Debian/Ubuntu:
+```bash
+sudo apt install ./himmelblau_0.8.0-debian12_amd64.deb \
+                 ./himmelblau-sshd-config_0.8.0-debian12_amd64.deb \
+                 ./himmelblau-sso_0.8.0-debian12_amd64.deb \
+                 ./nss-himmelblau_0.8.0-debian12_amd64.deb \
+                 ./pam-himmelblau_0.8.0-debian12_amd64.deb
 ```
+
+---
 
 # Configuring Himmelblau
 
-To enable authentication, it is imperative to configure the `domains` and `pam_allow_groups` options in the `/etc/himmelblau/himmelblau.conf` file. These settings determine which domains and users or groups are granted access to the host.
+To enable authentication, you must configure the `domains` option in the `/etc/himmelblau/himmelblau.conf` file. This setting determines which domains are permitted to authenticate to the host. You MUST only specify the primary domain from each tenant.
+All other configuration options are optional.
 
 ```ini
 [global]
 domains = contoso.onmicrosoft.com
-pam_allow_groups = tux@contoso.onmicrosoft.com,admin@contoso.onmicrosoft.com
 ```
 
-#### **Note:** `pam_allow_groups` is no longer a required parameter as of Himmelblau 0.6.0. Leaving `pam_allow_groups` unset now _permits all users to authenticate_.
+#### **Note:** Leaving the `pam_allow_groups` option unset in the `/etc/himmelblau/himmelblau.conf` file _permits all users to authenticate_.
 
-#### **Note:** On Ubuntu, you should additionally set `use_etc_skel` to `true` and configure `home_attr` and `home_alias` to match (I recommend using the `CN` attribute). These parameters are necessary, otherwise Ubuntu's snaps will fail to execute.
+#### **Note:** On Ubuntu, you should additionally set `use_etc_skel` to `true` and configure `home_attr` and `home_alias` to match (I recommend using the `CN` attribute). These parameters are necessary, otherwise Ubuntu's snaps will fail to execute. These settings are set by default using the Himmelblau project Debian/Ubuntu packages.
 
 ```ini
 [global]
@@ -106,11 +130,21 @@ To configure Himmelblau for PAM on openSUSE Tumbleweed, simply use pam-config:
 pam-config --add --himmelblau
 ```
 
+To configure Himmelblau for PAM on Ubuntu/Debian distros:
+
+```bash
+sudo pam-auth-update
+```
+
+Then ensure the `Azure authentication` checkbox is set.
+
 Check the pam files afterward to ensure the configuration was successful.
 
 Otherwise configure pam manually:
 
 In `/etc/pam.d/common-auth`, ensure that the `pam_himmelblau.so` module is placed after other authentication methods (such as `pam_unix.so`). Ensure that other authentication modules are not set to `required`, as this could cause authentication to fail prior to PAM communicating with Entra ID. Include the `ignore_unknown_user` option for Himmelblau. Ensure `pam_deny.so` is placed after all modules, so that unknown users are not implicitly allowed.
+
+#### **Note:** If you intend to use Hello or Passwordless authentication, it's recommended that `pam_himmelblau.so` be placed first in the pam `auth` stack, otherwise `pam_unix` will unnecessarily prompt for a password.
 
 ```pam
 auth        required      pam_env.so
