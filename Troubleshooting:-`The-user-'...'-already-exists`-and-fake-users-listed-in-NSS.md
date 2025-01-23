@@ -21,19 +21,10 @@ This problem occurs even for users that neither exist locally nor in your Azure 
 
 This behavior arises from the `cn_name_mapping` parameter in your **himmelblau.conf** configuration file. By default, this parameter is enabled (`true`) unless explicitly set to `false`. When enabled, it automatically maps common names (CN) to user principal names (UPN).
 
-The issue occurs specifically when **user enumeration is disabled in Azure Entra ID**. This can be configured using the following PowerShell commands:
+The issue appears to occur because **user enumeration is disabled in Azure Entra ID**.
 
-```powershell
-# Disable User Read permissions
-Install-Module MSOnline
-Connect-MsolService
-Set-MsolCompanySettings -UsersPermissionToReadOtherUsersEnabled $false
-
-# Verify
-Get-MsolCompanyInformation
-```
-
-When user enumeration is disabled, Azure Entra ID responds to all user existence requests as if the user **does exist**, regardless of whether the user truly exists in the directory. Microsoft has implemented this behavior to ensure authentication does not fail for valid users. If the system always responded that users do not exist, authentication would fail even for legitimate accounts. The purpose of this behavior is to prevent the enumeration of valid UPN names from the directory. When an attacker is able to enumerate a list of valid UPN names, it can enable password spray attacks, brute force attacks, phishing attacks, and password reuse attacks.
+Azure Entra ID is responding to all user existence requests as if the user **does exist**, regardless of whether the user truly exists in the directory.
+It's unknown which setting in Azure Entra Id is causing this behavior, but it is assumed that Microsoft has implemented this behavior to ensure authentication does not fail for valid users. If the system always responded that users do not exist, authentication would fail even for legitimate accounts. It's assumed that the purpose of this behavior is to prevent the enumeration of valid UPN names from the directory. When an attacker is able to enumerate a list of valid UPN names, it can enable password spray attacks, brute force attacks, phishing attacks, and password reuse attacks.
 
 #### Impact
 
