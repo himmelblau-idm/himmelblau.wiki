@@ -4,10 +4,10 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 ---
 
 ## **Prerequisites**
-- A **Windows Server 2025** with **Active Directory Domain Services (AD DS)** installed and configured.
+- A **Windows Server** with **Active Directory Domain Services (AD DS)** installed and configured.
 - A configured **Active Directory domain** with Unix attributes (`uidNumber`, `gidNumber`, `unixHomeDirectory`, `loginShell`, etc.) assigned to users and groups.
 - An **Azure Entra ID** tenant.
-- **Azure AD Connect (Microsoft Entra Connect Sync)** installed on a domain-joined Windows Server.
+- **[Microsoft Entra Connect Sync](https://www.microsoft.com/en-us/download/details.aspx?id=47594)** installed on a domain-joined Windows Server.
 
 ---
 
