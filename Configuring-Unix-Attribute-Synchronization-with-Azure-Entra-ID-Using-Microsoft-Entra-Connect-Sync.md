@@ -1,5 +1,6 @@
 ## **Overview**
 This guide explains how to configure Microsoft Entra Connect Sync to synchronize Unix attributes (`uidNumber`, `gidNumber`, `loginShell`, `unixHomeDirectory`, etc.) from an on-premises Active Directory to an existing **Azure Entra ID** instance. This is essential for Linux authentication solutions like Himmelblau that rely on Unix attributes stored in AD.
+This guide assumes that Microsoft Entra Connect is already installed and configured. If not, [follow the instructions in this wiki](https://github.com/himmelblau-idm/himmelblau/wiki/Syncing-Active-Directory-with-Azure-Entra-ID) to configure Microsoft Entra Connect.
 
 ---
 
