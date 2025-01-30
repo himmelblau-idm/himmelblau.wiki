@@ -17,23 +17,25 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 1. Launch **Microsoft Entra Connect Sync** from the **Start Menu**.
 2. Click **"Configure"** to begin.
 
-![Microsoft Entra Connect Sync Welcome](Screenshot From 2025-01-30 11-50-00.png)
+![Microsoft Entra Connect Sync Welcome](ad-sync1.png)
 
 ---
 
 ### **2. Customize Synchronization Options**
 1. Select **"Customize synchronization options"** and click **Next**.
 
-![Customize Synchronization Options](Screenshot From 2025-01-30 11-54-53.png)
+![Customize Synchronization Options](ad-sync2.png)
 
 ---
 
 ### **3. Connect to Microsoft Entra ID**
 1. Enter your **Azure Entra ID administrator credentials** (Global Admin or Hybrid Identity Admin).
+
+![Connect to Microsoft Entra ID](ad-sync3.png)
+
 2. Sign in when prompted.
 
-![Connect to Microsoft Entra ID](Screenshot From 2025-01-30 11-55-45.png)
-![Sign in to Entra ID](Screenshot From 2025-01-30 11-56-02.png)
+![Sign in to Entra ID](ad-sync4.png)
 
 ---
 
@@ -41,7 +43,7 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 1. Verify that the on-premises **Active Directory domain (forest)** is connected.
 2. Click **Next**.
 
-![Connect Active Directory](Screenshot From 2025-01-30 11-56-58.png)
+![Connect Active Directory](ad-sync5.png)
 
 ---
 
@@ -49,7 +51,7 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 1. Choose whether to sync **all domains and OUs** or only specific OUs.
 2. Click **Next**.
 
-![Domain and OU Filtering](Screenshot From 2025-01-30 11-57-04.png)
+![Domain and OU Filtering](ad-sync6.png)
 
 ---
 
@@ -57,7 +59,7 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 1. Ensure **"Directory extension attribute sync"** is **checked**.
 2. Click **Next**.
 
-![Enable Directory Extension Attribute Sync](Screenshot From 2025-01-30 11-57-22.png)
+![Enable Directory Extension Attribute Sync](ad-sync7.png)
 
 ---
 
@@ -70,7 +72,7 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
    - **`gecos` (user)** (optional, for additional Unix user details)
 2. Click **Next**.
 
-![Unix Attributes Selection](Screenshot From 2025-01-30 11-57-31.png)
+![Unix Attributes Selection](ad-sync8.png)
 
 ---
 
@@ -78,7 +80,7 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 1. Click **Next** to save and apply the synchronization settings.
 2. Wait for the configuration to complete.
 
-![Configuration Progress](Screenshot From 2025-01-30 11-57-45.png)
+![Configuration Progress](ad-sync9.png)
 
 ---
 
@@ -86,7 +88,7 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 1. Once the setup is completed, you’ll see a confirmation message.
 2. Click **Exit**.
 
-![Configuration Complete](Screenshot From 2025-01-30 11-58-24.png)
+![Configuration Complete](ad-sync10.png)
 
 ---
 
