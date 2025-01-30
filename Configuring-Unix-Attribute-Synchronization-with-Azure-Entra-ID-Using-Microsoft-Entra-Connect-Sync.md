@@ -95,5 +95,5 @@ This guide explains how to configure Microsoft Entra Connect Sync to synchronize
 ## **10. Validate Synchronization**
 After the setup:
 1. Open the **Microsoft Entra Admin Center** ([https://entra.microsoft.com/](https://entra.microsoft.com)).
-2. Go to **Microsoft Entra ID** → **Azure AD Connect**.
+2. Go to **Hybrid Management** → **Microsoft Entra Connect**.
 3. Check the sync status and ensure that users have their **Unix attributes** synchronized.
