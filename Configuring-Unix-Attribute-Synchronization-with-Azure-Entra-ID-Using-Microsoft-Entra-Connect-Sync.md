@@ -67,6 +67,7 @@ This guide assumes that Microsoft Entra Connect is already installed and configu
 ### **7. Select Unix Attributes for Synchronization**
 1. In the **Directory Extensions** step, select the following attributes:
    - **`uidNumber` (user)**
+   - **`gidNumber` (user)** (the user's primary group attribute)
    - **`gidNumber` (group)**
    - **`loginShell` (user)**
    - **`unixHomeDirectory` (user)**
