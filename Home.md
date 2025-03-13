@@ -144,7 +144,7 @@ Otherwise configure pam manually:
 
 In `/etc/pam.d/common-auth`, ensure that the `pam_himmelblau.so` module is placed after other authentication methods (such as `pam_unix.so`). Ensure that other authentication modules are not set to `required`, as this could cause authentication to fail prior to PAM communicating with Entra ID. Include the `ignore_unknown_user` option for Himmelblau. Ensure `pam_deny.so` is placed after all modules, so that unknown users are not implicitly allowed.
 
-#### **Note:** If you intend to use Hello or Passwordless authentication, it's recommended that `pam_himmelblau.so` be placed first in the pam `auth` stack, otherwise `pam_unix` will unnecessarily prompt for a password.
+#### **Note:** If you intend to use Hello or Passwordless authentication, it's recommended that `pam_himmelblau.so` be placed before `pam_unix.so` in the pam `auth` stack (but always after `pam_localuser.so`), otherwise `pam_unix` will unnecessarily prompt for a password.
 
 ```pam
 auth        required      pam_env.so
