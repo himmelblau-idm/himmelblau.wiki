@@ -2,9 +2,12 @@ Capturing OAuth2 traffic when authenticating to Azure Entra ID is essential for 
 
 ### Step-by-Step Instructions
 
-1. **Obtain the `msal_example` test binary**:
+1. **Download `cirrus-scope`**:
 
-   You can either message on the [Himmelblau Matrix Channel](https://matrix.to/#/#himmelblau:matrix.org) and request a test build, or build the sources yourself from the [project repo](https://github.com/himmelblau-idm/msal_example). Make sure you build with the [latest version of libhimmelblau](https://crates.io/crates/libhimmelblau).
+
+   Prebuilt binaries are available from the official Himmelblau downloads page:
+
+   👉 [https://himmelblau-idm.org/downloads.html](https://himmelblau-idm.org/downloads.html)
 
 2. **Download `mitmproxy`**:
 
@@ -42,13 +45,24 @@ Capturing OAuth2 traffic when authenticating to Azure Entra ID is essential for 
    ```
    You should see the `mitmweb` dashboard for viewing captured traffic.
 
-6. **Run Your Command**:
+6. **Run `cirrus-scope` with Proxy Enabled**:
 
-   In a separate terminal, run your program with `HTTPS_PROXY` set to `mitmproxy`'s proxy port (default is `8080`):
+   Run the desired test command from `cirrus-scope`, routing its traffic through `mitmproxy` by setting the `HTTPS_PROXY` environment variable.
+
+   Example:
    ```bash
-   HTTPS_PROXY=https://127.0.0.1:8080 ./msal_example
+   HTTPS_PROXY=http://127.0.0.1:8080 cirrus-scope auth-test --name your_user@example.com
    ```
-   This routes your program's HTTPS traffic through `mitmproxy`.
+
+   You will be prompted to enter credentials interactively. You can add `--debug` for detailed logs:
+   ```bash
+   HTTPS_PROXY=http://127.0.0.1:8080 cirrus-scope auth-test --name your_user@example.com --debug
+   ```
+
+   Other available test commands include:
+   - `enrollment-test`: Simulates device enrollment
+   - `refresh-token-acquire`: Acquires new access tokens using a refresh token
+   - `provision-hello-key-test`: Tests Hello for Business key provisioning
 
 7. **Capture and Save the HAR File**:
    - Go to the `mitmweb` dashboard in your web browser.
