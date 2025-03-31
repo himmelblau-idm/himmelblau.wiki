@@ -1,5 +1,7 @@
 Capturing OAuth2 traffic when authenticating to Azure Entra ID is essential for debugging and resolving issues in the `libhimmelblau` library. By inspecting the detailed HTTP requests and responses exchanged during the authentication process, developers can identify discrepancies, such as malformed requests, unexpected status codes, or incorrect parameters. This comprehensive view helps pinpoint where errors occur, enabling targeted fixes and enhancements to improve the reliability and functionality of Himmelblau, ultimately leading to smoother integrations and user experiences.
 
+> This guide walks you through how to capture and inspect authentication traffic using the `cirrus-scope` diagnostic tool along with `mitmproxy`.
+
 ### Step-by-Step Instructions
 
 1. **Download `cirrus-scope`**:
