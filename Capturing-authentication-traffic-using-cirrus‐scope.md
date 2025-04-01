@@ -38,6 +38,11 @@ Capturing OAuth2 traffic when authenticating to Azure Entra ID is essential for 
    sudo cp $HOME/.mitmproxy/mitmproxy-ca-cert.pem /etc/pki/ca-trust/source/anchors/
    sudo update-ca-trust
    ```
+   Or on openSUSE Leap,
+   ```bash
+   sudo cp $HOME/.mitmproxy/mitmproxy-ca-cert.pem /usr/share/pki/trust/anchors/mitmproxy.crt
+   sudo update-ca-certificates
+   ```
 
 5. **Access the Web Interface**:
 
