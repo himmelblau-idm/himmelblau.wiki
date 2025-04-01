@@ -174,6 +174,15 @@ session optional    pam_himmelblau.so
 session optional    pam_env.so
 ```
 
+In `/etc/pam.d/common-password`, set `pam_himmelblau.so` as sufficient.
+
+```pam
+password	sufficient	pam_himmelblau.so ignore_unknown_user
+password        optional        pam_gnome_keyring.so    use_authtok
+password	sufficient	pam_unix.so	use_authtok nullok shadow try_first_pass 
+password	required	pam_deny.so
+```
+
 ## Enrolling the Device and Hello PIN
 
 A Windows Hello PIN offers a secure and convenient authentication method by leveraging strong encryption, local authentication capabilities, and integration with Entra ID. By setting a PIN on a soft TPM object and unlocking it securely, users can authenticate to their devices and Azure services with confidence in the security of their credentials.
