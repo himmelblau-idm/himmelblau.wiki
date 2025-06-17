@@ -81,3 +81,5 @@ That's it! You have now captured and saved HTTP(S) traffic as a HAR file.
 Search the contents of the file for your password, as it will be present. Remove this password before sharing the file.
 
 If the authentication was successful, there will also be a valid access token and refresh token present. These should also be removed or obfuscated. Search the file for json keys such as 'refresh_token' and 'access_token'.
+
+Any obfuscated data needs to be replaced with an equal-length value, otherwise the flow file can't be parsed.
