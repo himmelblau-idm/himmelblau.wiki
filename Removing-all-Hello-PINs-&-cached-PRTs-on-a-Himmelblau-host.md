@@ -1,4 +1,4 @@
-## 📚 Overview
+## Overview
 
 Hello PINs (and associated keys) for Himmelblau are stored in the SQLite database:
 
@@ -18,7 +18,7 @@ This guide provides a script to remove **all** Hello PINs (regular & decoupled) 
 
 ---
 
-## 🔎 What exactly gets deleted?
+## What exactly gets deleted?
 
 | Key pattern         | Meaning                                |
 | ------------------- | -------------------------------------- |
@@ -30,7 +30,7 @@ This ensures the host no longer has stored Hello PINs or cached tokens, forcing 
 
 ---
 
-## 🚀 The cleanup script
+## The cleanup script
 
 Below is a simple shell script that will safely delete these keys using `sqlite3`.
 It requires root privileges because `/var/cache/himmelblaud/himmelblau.cache.db` is owned by the `himmelblaud` user.
@@ -65,7 +65,7 @@ echo "Cleanup completed."
 
 ---
 
-## ✅ How to use
+## How to use
 
 1. **Save the script** to a file, e.g. `remove_himmelblau_hello_pins.sh`
 2. **Make it executable:**
@@ -91,7 +91,7 @@ echo "Cleanup completed."
 
 ---
 
-## 📝 Notes for Himmelblau versions
+## Notes for Himmelblau versions
 
 | Himmelblau Version | Key types present                             |
 | ------------------ | --------------------------------------------- |
@@ -100,6 +100,6 @@ echo "Cleanup completed."
 
 ---
 
-✅ **Done!**
+**Done!**
 The host is now wiped of all Hello PINs and cached PRTs.
 New PIN enrollments or sign-ins will need to occur on next use.
