@@ -2,7 +2,11 @@ Capturing OAuth2 traffic when authenticating to Azure Entra ID is essential for 
 
 > This guide walks you through how to capture and inspect authentication traffic using the `cirrus-scope` diagnostic tool along with `mitmproxy`.
 
+> **New:** `cirrus-scope` now includes an `obfuscate` command to help automatically mask sensitive data from these captures before sharing them.
+
 ### Step-by-Step Instructions
+
+You’ll learn how to capture traffic, then obfuscate sensitive details using `cirrus-scope obfuscate`.
 
 1. **Download `cirrus-scope`**:
 
@@ -76,10 +80,32 @@ Capturing OAuth2 traffic when authenticating to Azure Entra ID is essential for 
    - Click on the "File" drop down menu, then "Save".
    - Your browser will download a file called 'flows'
 
+8. **Obfuscate the capture using `cirrus-scope`**:
+
+   To help protect sensitive information, run the built-in obfuscator on your captured flows file. This will automatically replace known tokens (like JWTs, Kerberos tickets, flow tokens, request blobs, and your tenant ID) with equal-length asterisk sequences so that the file remains structurally valid.
+
+   Example:
+   ```bash
+   cirrus-scope obfuscate -i flows -o flows.obfuscated
+   ```
+
+You can also specify explicit secrets to obfuscate using the `--custom` option, for example:
+
+    ```bash
+    cirrus-scope obfuscate -i flows -o flows.obfuscated \
+        --custom "your_user@example.com" \
+        --custom "SuperSecretPassword"
+    ```
+
+This ensures additional sensitive data like emails or passwords are masked. The resulting file `flows.obfuscated` will be safe to share for debugging, while still maintaining the exact format required for tools like mitmproxy.
+
 That's it! You have now captured and saved HTTP(S) traffic as a HAR file.
 
 Search the contents of the file for your password, as it will be present. Remove this password before sharing the file.
 
 If the authentication was successful, there will also be a valid access token and refresh token present. These should also be removed or obfuscated. Search the file for json keys such as 'refresh_token' and 'access_token'.
 
-#### **Note:** Any obfuscated data needs to be replaced with an equal-length value, otherwise the flow file can't be parsed.
+#### **Important:**
+Always use `cirrus-scope obfuscate` to sanitize your capture. Manually editing the file to remove secrets can corrupt the format, making it unreadable by mitmproxy or other tools. This tool replaces sensitive data with exact-length values to keep the file structurally valid.
+
+It remains your responsibility to review the file to ensure no secrets remain. Passwords and plaintext credentials are **not detected automatically** — always provide them explicitly via `--custom` if needed.
