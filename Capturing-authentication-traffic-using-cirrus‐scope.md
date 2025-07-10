@@ -99,11 +99,7 @@ You can also specify explicit secrets to obfuscate using the `--custom` option, 
 
 This ensures additional sensitive data like emails or passwords are masked. The resulting file `flows.obfuscated` will be safe to share for debugging, while still maintaining the exact format required for tools like mitmproxy.
 
-That's it! You have now captured and saved HTTP(S) traffic as a HAR file.
-
-Search the contents of the file for your password, as it will be present. Remove this password before sharing the file.
-
-If the authentication was successful, there will also be a valid access token and refresh token present. These should also be removed or obfuscated. Search the file for json keys such as 'refresh_token' and 'access_token'.
+That's it! You have now captured, obfuscated, and saved HTTP(S) traffic as a HAR file.
 
 #### **Important:**
 Always use `cirrus-scope obfuscate` to sanitize your capture. Manually editing the file to remove secrets can corrupt the format, making it unreadable by mitmproxy or other tools. This tool replaces sensitive data with exact-length values to keep the file structurally valid.
